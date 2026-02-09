@@ -56,3 +56,50 @@ The application is fully containerized and deployed on a Kubernetes cluster.
 * **Containerization:** Docker
 * **Orchestration:** Kubernetes (K8s)
 * **Build Tool:** Maven
+
+### Installation and Deployment
+
+#### 1. Deploy Microservices to Kubernetes
+The deployment configurations are organized by service within the `kubernetes` directory.
+
+**Deploy Currency Exchange Service:**
+Navigate to the exchange service folder and apply the configuration.
+```bash
+cd kubernetes/currency-exchange
+kubectl apply -f deployment.yaml
+```
+
+**Deploy Currency Conversion Service**
+Navigate to the conversion service folder and apply the configuration.
+```bash
+cd ../currency-conversion
+kubectl apply -f deployment.yaml
+```
+
+**Retrieve you External IP**
+```bash
+kubectl get svc
+```
+
+**Test you API**
+```bash
+curl http://<currency-conversion-EXTERNAL-IP>:8100/currency-conversion-feign/from/USD/to/INR/quantity/100
+```
+```bash
+curl http://<currency-exchange-EXTERNAL-IP>:8000/currency-exchange/from/USD/to/INR
+```
+
+**Expected Response**
+```bash
+{
+  "id": 10001,
+  "from": "USD",
+  "to": "INR",
+  "quantity": 100,
+  "conversionMultiple": 90,
+  "totalCalculatedAmount": 9000,
+  "environment": "8000 v12 currency-exchange-848c596c99-r4clt feign"
+}
+```
+
+**THANK YOU**
